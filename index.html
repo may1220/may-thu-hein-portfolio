@@ -5,386 +5,153 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description"
-        content="May Thu Hein — Team Lead / Senior Mobile Developer. Flutter, Android, iOS and full-stack development.">
+        content="May Thu Hein — Senior Flutter Developer. Mobile and full-stack software development.">
     <title>May Thu Hein | Senior Flutter Developer</title>
-    <style>
-        :root {
-            --navy: #123b70;
-            --blue: #2463a6;
-            --ink: #172334;
-            --muted: #607086;
-            --pale: #edf4fb;
-            --line: #dce5ef;
-            --white: #fff
-        }
-
-        * {
-            box-sizing: border-box
-        }
-
-        html {
-            scroll-behavior: smooth
-        }
-
-        body {
-            margin: 0;
-            font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-            color: var(--ink);
-            background: #f8fafc;
-            line-height: 1.65
-        }
-
-        a {
-            color: inherit;
-            text-decoration: none
-        }
-
-        .wrap {
-            width: min(1120px, calc(100% - 40px));
-            margin: auto
-        }
-
-        header {
-            position: sticky;
-            top: 0;
-            z-index: 10;
-            background: rgba(255, 255, 255, .94);
-            backdrop-filter: blur(12px);
-            border-bottom: 1px solid var(--line)
-        }
-
-        nav {
-            height: 70px;
-            display: flex;
-            align-items: center;
-            justify-content: space-between
-        }
-
-        .brand {
-            font-weight: 800;
-            color: var(--navy);
-            letter-spacing: .02em
-        }
-
-        .navlinks {
-            display: flex;
-            gap: 25px;
-            font-size: .92rem;
-            color: var(--muted)
-        }
-
-        .navlinks a:hover {
-            color: var(--blue)
-        }
-
-        .hero {
-            padding: 94px 0 82px;
-            background: linear-gradient(125deg, #eaf2fb 0%, #f8fbff 60%, #fff 100%);
-            border-bottom: 1px solid var(--line)
-        }
-
-        .eyebrow {
-            color: var(--blue);
-            font-weight: 750;
-            text-transform: uppercase;
-            letter-spacing: .13em;
-            font-size: .78rem
-        }
-
-        h1 {
-            font-size: clamp(2.7rem, 7vw, 5.3rem);
-            line-height: 1.04;
-            letter-spacing: -.055em;
-            margin: 15px 0 12px;
-            color: #102e53
-        }
-
-        .role {
-            font-size: clamp(1.15rem, 2vw, 1.5rem);
-            font-weight: 650;
-            color: #40536b;
-            margin: 0 0 22px
-        }
-
-        .intro {
-            max-width: 760px;
-            color: #52647a;
-            font-size: 1.08rem
-        }
-
-        .actions {
-            display: flex;
-            gap: 12px;
-            flex-wrap: wrap;
-            margin-top: 30px
-        }
-
-        .btn {
-            display: inline-flex;
-            padding: 12px 19px;
-            border-radius: 10px;
-            font-weight: 700;
-            background: var(--navy);
-            color: #fff
-        }
-
-        .btn.secondary {
-            background: #fff;
-            color: var(--navy);
-            border: 1px solid var(--line)
-        }
-
-        .metrics {
-            display: flex;
-            gap: 34px;
-            flex-wrap: wrap;
-            margin-top: 42px
-        }
-
-        .metric strong {
-            display: block;
-            font-size: 1.7rem;
-            color: var(--navy);
-            line-height: 1.2
-        }
-
-        .metric span {
-            font-size: .86rem;
-            color: var(--muted)
-        }
-
-        section {
-            padding: 76px 0
-        }
-
-        .section-head {
-            margin-bottom: 30px
-        }
-
-        .section-head h2 {
-            font-size: 2rem;
-            letter-spacing: -.035em;
-            margin: 4px 0 6px;
-            color: #142f50
-        }
-
-        .section-head p {
-            margin: 0;
-            color: var(--muted)
-        }
-
-        .grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 18px
-        }
-
-        .card {
-            background: #fff;
-            border: 1px solid var(--line);
-            border-radius: 16px;
-            padding: 24px;
-            box-shadow: 0 8px 28px rgba(23, 48, 78, .045)
-        }
-
-        .card h3 {
-            margin: 0 0 5px;
-            color: #173e6b
-        }
-
-        .meta {
-            font-size: .9rem;
-            color: var(--blue);
-            font-weight: 650
-        }
-
-        .card p {
-            color: var(--muted);
-            margin: 12px 0 0
-        }
-
-        .tags {
-            display: flex;
-            gap: 8px;
-            flex-wrap: wrap;
-            margin-top: 17px
-        }
-
-        .tag {
-            font-size: .78rem;
-            background: var(--pale);
-            color: #28517d;
-            padding: 5px 10px;
-            border-radius: 99px
-        }
-
-        .timeline {
-            border-left: 2px solid #cbd9e8;
-            margin-left: 8px;
-            padding-left: 25px;
-            display: grid;
-            gap: 24px
-        }
-
-        .job {
-            position: relative
-        }
-
-        .job:before {
-            content: "";
-            position: absolute;
-            left: -33px;
-            top: 7px;
-            width: 12px;
-            height: 12px;
-            border-radius: 50%;
-            background: var(--blue);
-            box-shadow: 0 0 0 4px #e6eff9
-        }
-
-        .job h3 {
-            margin: 0;
-            color: #173e6b
-        }
-
-        .job .date {
-            font-size: .86rem;
-            color: var(--blue);
-            font-weight: 700
-        }
-
-        .job .company {
-            font-weight: 650
-        }
-
-        .job ul {
-            margin: 10px 0 0;
-            padding-left: 20px;
-            color: var(--muted)
-        }
-
-        .job li {
-            margin: 4px 0
-        }
-
-        .skills {
-            display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 15px
-        }
-
-        .skill h3 {
-            font-size: 1rem;
-            margin: 0 0 9px;
-            color: #173e6b
-        }
-
-        .skill p {
-            margin: 0;
-            color: var(--muted);
-            font-size: .94rem
-        }
-
-        .contact {
-            background: #102f55;
-            color: white
-        }
-
-        .contact h2 {
-            color: white
-        }
-
-        .contact p {
-            color: #d1dfef
-        }
-
-        .contact-grid {
-            display: flex;
-            gap: 18px;
-            flex-wrap: wrap;
-            margin-top: 22px
-        }
-
-        .contact-item {
-            background: rgba(255, 255, 255, .09);
-            border: 1px solid rgba(255, 255, 255, .16);
-            padding: 14px 18px;
-            border-radius: 10px
-        }
-
-        footer {
-            padding: 22px 0;
-            color: var(--muted);
-            font-size: .86rem;
-            text-align: center
-        }
-
-        @media(max-width:720px) {
-            .navlinks {
-                gap: 12px;
-                font-size: .8rem
-            }
-
-            .grid,
-            .skills {
-                grid-template-columns: 1fr
-            }
-
-            .hero {
-                padding: 70px 0 60px
-            }
-
-            section {
-                padding: 58px 0
-            }
-
-            .metrics {
-                gap: 22px
-            }
-        }
-
-        @media(max-width:460px) {
-
-            .navlinks a:nth-child(2),
-            .navlinks a:nth-child(3) {
-                display: none
-            }
-
-            .wrap {
-                width: min(100% - 30px, 1120px)
-            }
-        }
-    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
 </head>
 
 <body>
     <header>
         <div class="wrap">
-            <nav><a class="brand" href="#home">MAY THU HEIN</a>
-                <div class="navlinks"><a href="#about">About</a><a href="#experience">Experience</a><a
-                        href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div>
+            <nav class="site-nav"><a class="brand" href="#home">MAY THU HEIN</a>
+                <div class="navlinks">
+                    <a href="#about">About</a>
+                    <a href="#experience">Experience</a>
+                    <a href="#projects">Projects</a>
+                    <a href="#skills">Skills</a>
+                    <a href="#contact">Contact</a>
+                </div>
             </nav>
         </div>
     </header>
     <main>
+
         <section class="hero" id="home">
             <div class="wrap">
-                <!-- <div class="eyebrow">Team Lead / Senior Mobile Developer</div> -->
-                <h1>May Thu Hein</h1>
-                <p class="role">Senior Flutter Developer · Mobile & Full-Stack Development</p>
-                <p class="intro">Software developer with 8+ years of experience, including 5+ years in cross-platform
-                    mobile development with Flutter and Ionic. Experienced in taking mobile products from implementation
-                    through testing, release and ongoing production support, alongside team coordination and technical
-                    problem-solving.</p>
-                <div class="actions"><a class="btn" href="mailto:mhein5075@gmail.com">Contact Me</a><a
-                        class="btn secondary" href="#projects">Explore Projects</a></div>
-                <div class="metrics">
-                    <div class="metric"><strong>8+ years</strong><span>Software development</span></div>
-                    <div class="metric"><strong>5+ years</strong><span>Cross-platform mobile</span></div>
-                    <div class="metric"><strong>Android & iOS</strong><span>Mobile platforms</span></div>
+
+                <div class="hero-content">
+
+                    <div class="hero-info">
+                        <span class="hero-label">HELLO, I'M</span>
+
+                        <h1>May Thu Hein</h1>
+
+                        <h2 class="role">
+                            Senior Flutter Developer
+                        </h2>
+
+                        <p class="subtitle">
+                            Mobile & Full-Stack Development
+                        </p>
+
+                        <div class="intro">
+                            <p>
+                                Software Developer with <strong>8+ years of experience</strong>,
+                                including <strong>5+ years in cross-platform mobile development
+                                    with Flutter</strong> and <strong>2 years in Java EE (J2EE)
+                                    backend development.</strong>
+                            </p>
+
+                            <p>
+                                Experienced in the full mobile application development
+                                lifecycle, from requirement analysis and technical design
+                                to implementation, testing, deployment, and production support.
+                            </p>
+                        </div>
+
+                        <div class="expertise">
+
+                            <div class="expertise-item">
+                                <div class="expertise-icon">
+                                    <i class="fas fa-mobile-alt"></i>
+                                </div>
+                                <div>
+                                    <strong>Mobile Development</strong>
+                                    <span>Flutter AND Ionic · Android · iOS</span>
+                                </div>
+                            </div>
+
+                            <div class="expertise-item">
+                                <div class="expertise-icon">
+                                    <i class="fas fa-layer-group"></i>
+                                </div>
+                                <div>
+                                    <strong>Backend Development</strong>
+                                    <span>Java EE · J2EE · Spring</span>
+                                </div>
+                            </div>
+
+                            <div class="expertise-item">
+                                <div class="expertise-icon">
+                                    <i class="fas fa-users"></i>
+                                </div>
+                                <div>
+                                    <strong>Team Leadership</strong>
+                                    <span>Planning · Coordination</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <div class="actions">
+                            <a class="btn" href="mailto:mhein5075@gmail.com">
+                                <i class="fas fa-paper-plane"></i>
+                                Contact Me
+                            </a>
+
+                            <a class="btn secondary" href="#projects">
+                                <i class="fas fa-folder-open"></i>
+                                Explore Projects
+                            </a>
+                        </div>
+                    </div>
+
+                    <div class="hero-visual">
+                        <img class="hero-illustration" src="assets/hero-illustration.png"
+                            alt="Flutter development workspace with Android, Apple, Firebase and technology icons"
+                            loading="eager">
+                    </div>
+
                 </div>
+
+                <div class="metrics">
+
+                    <div class="metric">
+                        <div class="metric-icon">
+                            <i class="fas fa-calendar-alt"></i>
+                        </div>
+                        <div>
+                            <strong>8+ Years</strong>
+                            <span>Total IT Experience</span>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-icon">
+                            <i class="fas fa-mobile-alt"></i>
+                        </div>
+                        <div>
+                            <strong>5+ Years</strong>
+                            <span>Flutter & Mobile Development</span>
+                        </div>
+                    </div>
+
+                    <div class="metric">
+                        <div class="metric-icon">
+                            <i class="fas fa-laptop-code"></i>
+                        </div>
+                        <div>
+                            <strong>Android & iOS</strong>
+                            <span>Cross-Platform Development</span>
+                        </div>
+                    </div>
+
+                </div>
+
             </div>
         </section>
+
 
         <section id="about">
             <div class="wrap">
@@ -393,14 +160,113 @@
                     <h2>About Me</h2>
                     <p>Building useful software across mobile and web platforms.</p>
                 </div>
-                <div class="card">
-                    <p>My experience spans Flutter and Ionic mobile applications, Java-based web systems, API and
-                        Firebase integrations, database-backed business applications, app-store submissions and
-                        production maintenance. I have also supported teammates with troubleshooting, task coordination
-                        and technical guidance.</p>
-                    <p> I hold a Bachelor of Computer Science from the University of Computer Studies, Taungoo, and
-                        completed Full-Stack Angular–Spring (Java Developer Class — JDC) training.</p>
+
+                <div class="card about-card">
+
+                    <div class="about-description">
+
+                        <div class="about-intro-row">
+
+                            <div class="about-profile-photo">
+                                <img src="assets/profile.png" alt="May Thu Hein">
+                            </div>
+
+                            <div class="about-intro-content">
+
+                                <span class="profile-role">
+                                    <span class="profile-status"></span>
+                                    SOFTWARE DEVELOPER
+                                </span>
+
+                                <h3>Senior Mobile Developer and Full-Stack Developer</h3>
+
+                                <p>
+                                    I am a Software Developer with over 8 years
+                                    of experience in software development, specializing in
+                                    cross-platform mobile application development using Flutter
+                                    and Ionic, with 2 years of backend development experience
+                                    and additional experience developing J2EE-based web applications.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+
+                        <div class="about-point">
+                            <div class="about-point-icon">
+                                <i class="fas fa-mobile-alt"></i>
+                            </div>
+                            <div class="about-point-content">
+                                <p>
+                                    My mobile development experience covers the full software development lifecycle,
+                                    from gathering
+                                    business and user requirements, preparing detailed technical designs and project
+                                    flowcharts, and
+                                    developing application features to API and third-party service integrations,
+                                    testing,
+                                    deployment, app store publishing, and ongoing production maintenance.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="about-point">
+                            <div class="about-point-icon">
+                                <i class="fas fa-layer-group"></i>
+                            </div>
+                            <div class="about-point-content">
+                                <p>
+                                    Throughout my career, I have contributed to a diverse range of business
+                                    applications, including
+                                    ERP, HR management, sales and distribution, e-commerce, and AI-powered applications.
+                                    I also have
+                                    experience working with databases, Firebase services, REST APIs, and third-party
+                                    payment
+                                    gateways.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="about-point">
+                            <div class="about-point-icon">
+                                <i class="fas fa-users-cog"></i>
+                            </div>
+                            <div class="about-point-content">
+                                <p>
+                                    Beyond hands-on development, I have experience coordinating project tasks, providing
+                                    technical
+                                    guidance, troubleshooting complex issues, and collaborating with cross-functional
+                                    teams. I have
+                                    also handled mobile application publishing and maintenance on Google Play Store and
+                                    Apple App
+                                    Store, as well as automated web deployment through GitHub integration with Vercel
+                                    and Netlify.
+                                </p>
+                            </div>
+                        </div>
+
+                        <div class="about-point">
+                            <div class="about-point-icon">
+                                <i class="fas fa-lightbulb"></i>
+                            </div>
+                            <div class="about-point-content">
+                                <p>
+                                    I am passionate about continuous learning, improving software quality, and building
+                                    practical
+                                    technology solutions that address real business needs.
+                                </p>
+                            </div>
+                        </div>
+
+                    </div>
+
+
+                    <p class="about-education">
+                        I hold a Bachelor of Computer Science from the University of Computer Studies, Taungoo, and
+                        completed Full-Stack Angular–Spring (Java Developer Class — JDC) training.
+                    </p>
                 </div>
+
             </div>
         </section>
 
@@ -412,15 +278,34 @@
                     <p>Selected projects described in my professional experience.</p>
                 </div>
                 <div class="grid">
+
                     <article class="card">
                         <h3>Subuu — Digital Agriculture Marketplace</h3>
+
                         <div class="meta">Tunyat Company · Mobile</div>
-                        <p>Developing new features and maintaining existing functionality; improving UI/UX, integrating
-                            REST APIs, Firebase services and third-party payment gateways, and resolving build and
-                            dependency compatibility issues.</p>
-                        <div class="tags"><span class="tag">Flutter</span><span class="tag">Dart</span><span
-                                class="tag">Firebase</span><span class="tag">REST APIs</span></div>
+
+                        <p>
+                            Developing new features and maintaining existing functionality;
+                            improving UI/UX, integrating REST APIs, Firebase services and
+                            third-party payment gateways, and resolving build and
+                            dependency compatibility issues.
+                        </p>
+
+                        <div class="tags">
+                            <span class="tag">Flutter</span>
+                            <span class="tag">Dart</span>
+                            <span class="tag">Firebase</span>
+                            <span class="tag">REST APIs</span>
+                        </div>
+
+                        <a class="project-link" href="https://play.google.com/store/search?q=Subuu&c=apps&hl=en"
+                            target="_blank" rel="noopener noreferrer">
+                            <i class="fab fa-google-play"></i>
+                            View on Google Play
+                            <i class="fas fa-external-link-alt"></i>
+                        </a>
                     </article>
+
                     <article class="card">
                         <h3>MiniFox — AI Assistant</h3>
                         <div class="meta">Nine Purple Phoenix Company · Mobile</div>
@@ -603,20 +488,57 @@
             </div>
         </section>
 
+
         <section class="contact" id="contact">
             <div class="wrap">
                 <div class="eyebrow" style="color:#a9c9ed">Get in touch</div>
+
                 <h2>Let's build something meaningful.</h2>
-                <p>Open to opportunities in Senior Flutter Developer and Team Lead / Senior Mobile Developer roles.</p>
-                <div class="contact-grid"><a class="contact-item"
-                        href="mailto:mhein5075@gmail.com">mhein5075@gmail.com</a><a class="contact-item"
-                        href="tel:+959794060773">+95 9 794 060 773</a>
-                    <div class="contact-item">Yangon, Myanmar</div>
+
+                <p style="font-size: 17px;">
+                    Open to opportunities in Senior Flutter Developer
+                    and Team Lead / Senior Mobile Developer roles.
+                </p>
+
+                <div class="contact-grid">
+                    <a class="contact-item" href="mailto:mhein5075@gmail.com">
+                        <i class="fas fa-envelope"></i>
+                        mhein5075@gmail.com
+                    </a>
+
+                    <a class="contact-item" href="tel:+959794060773">
+                        <i class="fas fa-phone"></i>
+                        +95 9 794 060 773
+                    </a>
+
+                    <a class="contact-item" href="viber://chat?number=%2B959970956748">
+                        <i class="fab fa-viber"></i>
+                        Viber
+                    </a>
+
+                    <!--  <div class="contact-item">
+                <i class="fas fa-map-marker-alt"></i>
+                Yangon, Myanmar
+            </div> -->
+
+                    <a class="contact-item" href="https://github.com/may1220" target="_blank" rel="noopener noreferrer">
+                        <i class="fab fa-github"></i>
+                        GitHub
+                    </a>
+
+                    <a class="contact-item" href="https://www.linkedin.com/in/may-thu-hein-b26162228" target="_blank"
+                        rel="noopener noreferrer">
+                        <i class="fab fa-linkedin"></i>
+                        LinkedIn
+                    </a>
                 </div>
             </div>
         </section>
+
     </main>
     <footer>© <span id="year">2026</span> May Thu Hein · Portfolio</footer>
+<script src="js/navigation.js"></script>
+
 </body>
 
 </html>
